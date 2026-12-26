@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oven Mitt Unwrap - ร้านของขวัญสุดป่วน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+    <div class="fairy-lights" id="fairyLights"></div>
+
+    <div class="game-container">
+        <header class="hud glass-panel">
+            <div class="hud-box">
+                <span class="label">LEVEL</span>
+                <span id="level" class="hud-value gold">1</span>
+            </div>
+            <div class="hud-box exp-container">
+                <div class="bar-label">EXP: <span id="expText">0/100</span></div>
+                <div class="progress-bar"><div id="expBar" class="fill exp-fill"></div></div>
+            </div>
+            <div class="hud-box">
+                <span class="label">เหรียญคุกกี้ 🍪</span>
+                <span id="coins" class="hud-value">0</span>
+            </div>
+            <div class="hud-box">
+                <span class="label">กล่องที่แกะแล้ว 🎁</span>
+                <span id="score" class="hud-value">0</span>
+            </div>
+            <div class="hud-actions">
+                <button type="button" id="soundToggle" class="mini-btn" title="เปิด/ปิดเสียง">🔊</button>
+                <button type="button" id="resetBtn" class="mini-btn danger" title="รีเซ็ตเกม">↺</button>
+            </div>
+        </header>
+
+        <main class="shop-scene" id="playArea">
+            <div class="shop-window">
+                <div class="window-frame">
+                    <div class="window-pane"></div>
+                    <div class="window-pane"></div>
+                    <div class="window-pane"></div>
+                    <div class="window-pane"></div>
+                </div>
+                <div class="window-glow"></div>
+            </div>
+
+            <div class="shelf shelf-left">
+                <div class="shelf-item">🧸</div>
+                <div class="shelf-item">🎄</div>
+                <div class="shelf-item">🕯️</div>
+            </div>
+            <div class="shelf shelf-right">
+                <div class="shelf-item">🧦</div>
+                <div class="shelf-item">🎀</div>
+                <div class="shelf-item">☃️</div>
+            </div>
+
+            <div class="counter-top">
+                <div class="counter-highlight"></div>
+            </div>
+
+            <div class="gift-zone">
+                <div id="giftTitle" class="gift-title">กล่องผ้าไหมสีทอง</div>
+                <div class="gift-wrapper">
+                    <div class="gift-shadow"></div>
+                    <button type="button" id="giftBox" class="gift-box" aria-label="แกะของขวัญ">🎁</button>
+                </div>
+                <div class="progress-bar gift-hp-bar">
+                    <div id="giftHpBar" class="fill gift-fill"></div>
+                </div>
+                <div id="giftHpText" class="hp-text">50 / 50</div>
+                <div class="player-hand" id="playerHand">🧤</div>
+            </div>
+
+            <div id="particleContainer"></div>
+            <div id="enemyContainer" class="enemy-container"></div>
+            <div id="floatingTextContainer"></div>
+        </main>
+
+        <aside class="side-panel glass-panel">
+            <div class="panel-section">
+                <h3>📊 สเตตัสพนักงานแกะของขวัญ</h3>
+                <ul class="stats-list">
+                    <li>พลังแกะ (ATK): <span id="statAtk">5</span></li>
+                    <li>พลังตบสิ่งแปลกปลอม: <span id="statSlap">10</span></li>
+                    <li>เอลฟ์ช่วยแกะ (Auto/วิ): <span id="statAuto">0</span></li>
+                    <li>โชคคริสต์มาส (Crit%): <span id="statCrit">5%</span></li>
+                </ul>
+            </div>
+
+            <div class="panel-section shop">
+                <h3>🛒 แคตตาล็อกอุปกรณ์สุดป่วน</h3>
+                <button type="button" class="shop-btn" data-item="mitt">
+                    <span class="item-icon">🧤</span>
+                    <div class="item-info">
+                        <strong>ถุงมือกันร้อนเสริมเหล็ก</strong>
+                        <small>พลังแกะ +5</small>
+                    </div>
+                    <span class="price" id="price-mitt">15 🍪</span>
+                </button>
+
+                <button type="button" class="shop-btn" data-item="spatula">
+                    <span class="item-icon">🍳</span>
+                    <div class="item-info">
+                        <strong>ตะหลิวฟาดสิ่งแปลกปลอม</strong>
+                        <small>พลังตบ +12</small>
+                    </div>
+                    <span class="price" id="price-spatula">20 🍪</span>
+                </button>
+
+                <button type="button" class="shop-btn" data-item="elf">
+                    <span class="item-icon">🧝</span>
+                    <div class="item-info">
+                        <strong>เอลฟ์ขี้เกียจช่วยแกะ</strong>
+                        <small>แกะอัตโนมัติ +3/วิ</small>
+                    </div>
+                    <span class="price" id="price-elf">40 🍪</span>
+                </button>
+
+                <button type="button" class="shop-btn" data-item="chili">
+                    <span class="item-icon">🌶️</span>
+                    <div class="item-info">
+                        <strong>ช็อกโกแลตร้อนใส่พริก</strong>
+                        <small>โอกาสคริติคอล +5%</small>
+                    </div>
+                    <span class="price" id="price-chili">50 🍪</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="eventBanner" class="event-banner" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
